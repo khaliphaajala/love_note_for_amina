@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Notes for Amina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #fde4e4, #fde4e4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        #welcome-screen h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #c2185b;
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        #view-notes-btn {
+            background-color: #c2185b;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            animation: fadeInUp 2s ease-in-out;
+        }
+
+        #view-notes-btn:hover {
+            background-color: #ad1457;
+            transform: scale(1.05);
+        }
+
+        #note-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 500px;
+            animation: slideIn 0.5s forwards;
+            opacity: 0;
+        }
+
+        #note-text {
+            font-size: 1.5rem;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #c2185b;
+            text-align: right;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="welcome-screen">
+            <h1>Amina Ummijo</h1>
+            <button id="view-notes-btn">Click for a Surprise</button>
+        </div>
+        <div id="note-card" class="hidden">
+            <p id="note-text"></p>
+            <p class="signature">From Khalipha</p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const noteCard = document.getElementById('note-card');
+            const viewNotesBtn = document.getElementById('view-notes-btn');
+            const noteText = document.getElementById('note-text');
+
+            const loveNotes = [
+                "My dearest Amina, you are the sunshine of my life.",
+                "Every moment with you is a treasure, my love.",
+                "I fall for you more and more each day, Amina Ummijo.",
+                "You are the most beautiful person I know, inside and out.",
+                "I love you more than words can say.",
+                "You are my dream come true, Amina.",
+                "I can't wait to spend the rest of my life with you.",
+                "You make my world a better place just by being in it.",
+                "My love for you is a journey, starting at forever and ending at never.",
+                "I am so lucky to have you in my life, Amina Ummijo."
+            ];
+
+            let lastNoteIndex = -1;
+
+            const showRandomNote = () => {
+                let randomIndex = Math.floor(Math.random() * loveNotes.length);
+                while (randomIndex === lastNoteIndex) {
+                    randomIndex = Math.floor(Math.random() * loveNotes.length);
+                }
+                lastNoteIndex = randomIndex;
+
+                noteText.textContent = loveNotes[randomIndex];
+
+                if (welcomeScreen.style.display !== 'none') {
+                    welcomeScreen.style.display = 'none';
+                    noteCard.classList.remove('hidden');
+                    viewNotesBtn.textContent = 'Next Note';
+                } else {
+                    noteCard.style.animation = 'none';
+                    void noteCard.offsetWidth; // Trigger reflow
+                    noteCard.style.animation = 'slideIn 0.5s forwards';
+                }
+            };
+
+            viewNotesBtn.addEventListener('click', showRandomNote);
+        });
+    </script>
+</body>
+</html>
